@@ -220,6 +220,14 @@
     text-decoration:underline;min-height:44px;padding:10px}
   footer{color:#5b8296;text-align:center;font-weight:500;font-size:14.5px;margin-top:26px;line-height:1.5;padding:0 10px}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080c18">
+<link rel="apple-touch-icon" href="icon.svg">
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+let jarvisInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();jarvisInstallPrompt=e;const b=document.getElementById('jarvis-install');if(b)b.style.display='block';});
+</script>
 </head>
 <body data-state="locked">
 
@@ -1718,5 +1726,9 @@ if(!SR){
 }
 showLock();
 </script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(8,12,24,.96);padding:14px;text-align:center;border-top:1px solid #164e63">
+<button id="jarvis-install" style="display:block;margin:0 auto;background:#0891b2;color:#fff;border:0;padding:14px 30px;border-radius:999px;font-size:17px;font-weight:bold;cursor:pointer" onclick="(async()=>{if(jarvisInstallPrompt){jarvisInstallPrompt.prompt();await jarvisInstallPrompt.userChoice;jarvisInstallPrompt=null;}else{alert('Install karne ke liye: Chrome ke upar teen dot (menu) dabao, phir Install app / Add to Home screen chuno.');}})()">⬇ Download Jarvis App</button>
+<div style="color:#94a3b8;font-size:13px;margin-top:8px;font-family:sans-serif">Phone mein app ki tarah install hoga — home screen par Jarvis ka icon aa jayega</div>
+</div>
 </body>
 </html>
