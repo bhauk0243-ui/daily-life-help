@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bhauk0243-ui.github.io/daily-life-help/sitemap.xml
